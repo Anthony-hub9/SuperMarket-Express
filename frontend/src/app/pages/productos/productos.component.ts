@@ -9,6 +9,7 @@ import {
   ProductoResponse,
   ProveedorResponse,
 } from '../../models/supermarket.models';
+import { PdfGeneratorService } from '../../services/pdf-generator.service';
 import { SupermarketService } from '../../services/supermarket.service';
 
 @Component({
@@ -21,9 +22,14 @@ import { SupermarketService } from '../../services/supermarket.service';
         <h1 class="sm-page-title">Inventario de productos</h1>
         <p class="sm-page-subtitle">Catálogo, precios unitarios, existencias y alertas de stock mínimo</p>
       </div>
-      <button class="btn btn-primary-sm" (click)="abrirNuevo()">
-        <i class="bi bi-plus-lg me-1"></i> Nuevo producto
-      </button>
+      <div class="d-flex gap-2">
+        <button class="btn btn-ghost-sm" (click)="exportarPdf()" [disabled]="productosFiltrados().length === 0">
+          <i class="bi bi-file-earmark-pdf me-1"></i> Exportar PDF
+        </button>
+        <button class="btn btn-primary-sm" (click)="abrirNuevo()">
+          <i class="bi bi-plus-lg me-1"></i> Nuevo producto
+        </button>
+      </div>
     </div>
 
     <!-- Filters -->
@@ -259,6 +265,7 @@ import { SupermarketService } from '../../services/supermarket.service';
 })
 export class ProductosComponent implements OnInit {
   private readonly api = inject(SupermarketService);
+  private readonly pdf = inject(PdfGeneratorService);
 
   readonly productos = signal<ProductoResponse[]>([]);
   readonly categorias = signal<CategoriaResponse[]>([]);
@@ -362,6 +369,10 @@ export class ProductosComponent implements OnInit {
   abrirNuevo(): void {
     this.editandoId.set(null);
     this.form = this.emptyForm();
+  }
+
+  exportarPdf(): void {
+    this.pdf.descargarReporteInventario(this.productosFiltrados());
   }
 
   editar(p: ProductoResponse): void {

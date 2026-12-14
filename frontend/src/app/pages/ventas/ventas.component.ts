@@ -9,6 +9,7 @@ import {
   ProductoResponse,
   VentaResponse,
 } from '../../models/supermarket.models';
+import { PdfGeneratorService } from '../../services/pdf-generator.service';
 import { SupermarketService } from '../../services/supermarket.service';
 
 interface CartItem {
@@ -349,6 +350,9 @@ interface CartItem {
                       <button class="btn btn-ghost-sm btn-icon-sm me-1" (click)="verDetalle(v)" title="Ver ticket">
                         <i class="bi bi-receipt"></i>
                       </button>
+                      <button class="btn btn-ghost-sm btn-icon-sm me-1" (click)="descargarPdf(v)" title="Descargar PDF">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                      </button>
                       <button class="btn btn-danger-ghost btn-icon-sm" (click)="eliminarVenta(v)" title="Eliminar">
                         <i class="bi bi-trash"></i>
                       </button>
@@ -410,7 +414,10 @@ interface CartItem {
                 </div>
               </div>
             </div>
-            <div class="p-3 d-flex justify-content-end" style="border-top: 1px solid var(--border-hairline);">
+            <div class="p-3 d-flex justify-content-end gap-2" style="border-top: 1px solid var(--border-hairline);">
+              <button class="btn btn-primary-sm" (click)="descargarPdf(vs)">
+                <i class="bi bi-file-earmark-pdf me-1"></i> Descargar PDF
+              </button>
               <button class="btn btn-ghost-sm" (click)="ventaSeleccionada.set(null)">Cerrar</button>
             </div>
           </div>
@@ -421,6 +428,7 @@ interface CartItem {
 })
 export class VentasComponent implements OnInit {
   private readonly api = inject(SupermarketService);
+  private readonly pdf = inject(PdfGeneratorService);
 
   readonly vista = signal<'pos' | 'historial'>('pos');
   readonly cargando = signal(false);
@@ -571,6 +579,10 @@ export class VentasComponent implements OnInit {
 
   verDetalle(v: VentaResponse): void {
     this.ventaSeleccionada.set(v);
+  }
+
+  descargarPdf(v: VentaResponse): void {
+    this.pdf.descargarTicketVenta(v);
   }
 
   eliminarVenta(v: VentaResponse): void {

@@ -15,6 +15,13 @@ export class ApiConfigService {
       if (saved && saved.trim()) {
         return saved.replace(/\/+$/, '');
       }
+      if (
+        typeof window !== 'undefined' &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1'
+      ) {
+        return RENDER_BASE_URL;
+      }
     } catch {
       // Ignore storage access errors
     }
