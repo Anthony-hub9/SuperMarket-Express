@@ -1,0 +1,106 @@
+<div class="app-shell">
+  <!-- Quiet Light Sidebar -->
+  <aside class="sidebar" [class.open]="menuMovilAbierto()">
+    <div class="sidebar-brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <div>
+        <div class="brand-name">SuperMarket Express</div>
+        <div class="brand-meta">Inventario y caja</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navegación principal">
+      <div class="nav-group-label">Operación</div>
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="cerrarMenuMovil()">
+        <span class="nav-icon"><i class="bi bi-grid"></i></span>
+        <span>Resumen</span>
+      </a>
+      <a routerLink="/ventas" routerLinkActive="active" (click)="cerrarMenuMovil()">
+        <span class="nav-icon"><i class="bi bi-receipt"></i></span>
+        <span>Caja y ventas</span>
+      </a>
+      <a routerLink="/productos" routerLinkActive="active" (click)="cerrarMenuMovil()">
+        <span class="nav-icon"><i class="bi bi-box-seam"></i></span>
+        <span>Inventario</span>
+      </a>
+
+      <div class="nav-group-label">Catálogos</div>
+      <a routerLink="/categorias" routerLinkActive="active" (click)="cerrarMenuMovil()">
+        <span class="nav-icon"><i class="bi bi-tag"></i></span>
+        <span>Categorías</span>
+      </a>
+      <a routerLink="/proveedores" routerLinkActive="active" (click)="cerrarMenuMovil()">
+        <span class="nav-icon"><i class="bi bi-truck"></i></span>
+        <span>Proveedores</span>
+      </a>
+      <a routerLink="/clientes" routerLinkActive="active" (click)="cerrarMenuMovil()">
+        <span class="nav-icon"><i class="bi bi-people"></i></span>
+        <span>Clientes</span>
+      </a>
+
+      <div class="nav-group-label">Herramientas</div>
+      <a routerLink="/archivos" routerLinkActive="active" (click)="cerrarMenuMovil()">
+        <span class="nav-icon"><i class="bi bi-folder2"></i></span>
+        <span>Archivos y correo</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a [href]="config.swaggerUrl" target="_blank" class="swagger-link">
+        <i class="bi bi-code-square"></i>
+        <span>Documentación API</span>
+        <i class="bi bi-arrow-up-right ms-auto small"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button
+          class="btn btn-ghost-sm btn-icon-sm d-lg-none"
+          (click)="menuMovilAbierto.set(!menuMovilAbierto())"
+          aria-label="Abrir menú"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div class="api-status-inline" (click)="verificarConexion()" title="Clic para verificar conexión">
+          <span
+            class="sm-dot"
+            [class.sm-dot-up]="apiEstado() === 'up'"
+            [class.sm-dot-down]="apiEstado() === 'down'"
+            [class.sm-dot-checking]="apiEstado() === 'checking'"
+          ></span>
+          <span class="api-status-text">
+            @if (apiEstado() === 'up') {
+              API conectada
+            } @else if (apiEstado() === 'down') {
+              API sin respuesta
+            } @else {
+              Verificando API
+            }
+          </span>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="sm-segmented" role="group" aria-label="Servidor API">
+          <button type="button" [class.active]="config.isLocal()" (click)="usarLocal()">
+            Local 8081
+          </button>
+          <button type="button" [class.active]="!config.isLocal()" (click)="usarRender()">
+            Nube Render
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-body">
+      <div class="content-inner">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>
